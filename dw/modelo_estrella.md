@@ -97,12 +97,31 @@ erDiagram
         INTEGER traffic_source_key PK
         VARCHAR source
     }
+    dm_nps_detalle {
+        INTEGER year
+        INTEGER month
+        VARCHAR periodo_str
+        VARCHAR channel_name
+        HUGEINT promotores
+        HUGEINT pasivos
+        HUGEINT detractores
+        BIGINT total_respuestas
+    }
     dm_nps_mensual {
         INTEGER year
         INTEGER month
         VARCHAR periodo_str
         VARCHAR channel_name
         DOUBLE nps_score
+    }
+    dm_ranking_mensual {
+        INTEGER year
+        INTEGER month
+        VARCHAR periodo_str
+        VARCHAR product_name
+        HUGEINT total_unidades
+        DECIMAL total_ingresos
+        BIGINT ranking_mes
     }
     dm_ranking_productos {
         INTEGER year
@@ -111,12 +130,27 @@ erDiagram
         VARCHAR product_name
         DECIMAL total_ingresos
     }
+    dm_trafico_fuente {
+        INTEGER year
+        INTEGER month
+        VARCHAR periodo_str
+        VARCHAR traffic_source
+        BIGINT total_sesiones
+    }
     dm_usuarios_activos {
         INTEGER year
         INTEGER month
         VARCHAR periodo_str
         VARCHAR traffic_source
         BIGINT usuarios_activos
+    }
+    dm_usuarios_mensual {
+        INTEGER year
+        INTEGER month
+        VARCHAR periodo_str
+        BIGINT usuarios_activos
+        BIGINT total_sesiones
+        BIGINT sesiones_anonimas
     }
     dm_ventas_provincia {
         VARCHAR province_name
