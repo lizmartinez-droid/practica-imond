@@ -174,3 +174,19 @@ GROUP BY d.year, d.month, periodo_str, p.name
 ORDER BY d.year, d.month, ranking_mes;
 
 COPY dm_ranking_mensual TO 'dw/dm_ranking_mensual.csv' (FORMAT CSV, HEADER);
+
+
+-- 10. Ventas por Provincia y Año (para que el filtro Año afecte el gráfico de provincias)
+CREATE TABLE dm_ventas_provincia_anual AS
+SELECT
+    d.year,
+    l.province_name,
+    SUM(f.total_amount) AS total_ventas
+FROM fact_sales f
+JOIN dim_location l ON f.location_id = l.location_id
+JOIN dim_date d ON f.date_id = d.date_id
+WHERE f.status IN ('PAID', 'FULFILLED')
+GROUP BY d.year, l.province_name
+ORDER BY d.year, total_ventas DESC;
+
+COPY dm_ventas_provincia_anual TO 'dw/dm_ventas_provincia_anual.csv' (FORMAT CSV, HEADER);
