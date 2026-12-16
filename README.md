@@ -136,7 +136,7 @@ practica-imond/
 
 ## Arquitectura y flujo de datos
 
-El proceso sigue una secuencia ELT (extracción, transformación y carga):
+El proceso sigue una secuencia ELT (extracción, carga y transformación):
 
 ```mermaid
 flowchart TD
